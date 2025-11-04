@@ -49,9 +49,13 @@ function Board({ isXNext, squares, onPlay }) {
 export default function Game() {
   const [history, setHistory] = useState([Array(9).fill(null)]);
   const [currentMove, setCurrentMove] = useState(0);
+  const [isMovesAsc, setIsMovesAsc] = useState(true);
 
   const isXNext = currentMove % 2 === 0;
   const currentSquares = history[currentMove];
+  const sortHistoryTxt = isMovesAsc
+    ? "Sort History Descending"
+    : "Sort History Ascending";
 
   function handlePlay(nextSquares) {
     const nextHistory = [...history.slice(0, currentMove + 1), nextSquares];
@@ -61,6 +65,10 @@ export default function Game() {
 
   function jumpTo(nextMove) {
     setCurrentMove(nextMove);
+  }
+
+  function handleSortHistory() {
+    setIsMovesAsc(!isMovesAsc);
   }
 
   const moves = history.map((squares, move) => {
@@ -73,6 +81,8 @@ export default function Game() {
     );
   });
 
+  const displayedMoves = isMovesAsc ? moves : [...moves].reverse();
+
   return (
     <>
       <div className="game">
@@ -84,7 +94,8 @@ export default function Game() {
           />
         </div>
         <div className="game-info">
-          <ol>{moves}</ol>
+          <button onClick={handleSortHistory}>{sortHistoryTxt}</button>
+          <ol>{displayedMoves}</ol>
         </div>
       </div>
     </>
